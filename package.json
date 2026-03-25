@@ -1,0 +1,25 @@
+{
+  "name": "nirvana",
+  "version": "1.0.0",
+  "description": "Nirvana - AutoPilot AI Agent powered by ASI-1",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev -w @nirvana/backend",
+    "dev:frontend": "npm run dev -w @nirvana/frontend",
+    "build": "npm run build -w @nirvana/backend && npm run build -w @nirvana/frontend",
+    "start": "npm run start -w @nirvana/backend",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
